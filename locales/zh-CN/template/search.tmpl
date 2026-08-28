@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="description" content="<TMPL_VAR CHANNEL> 频道的 IRC 日志搜索" />
+    <link rel="stylesheet" type="text/css" href="<TMPL_VAR BASE_URL>s/style.css" title="IRC 日志样式表" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="shortcut icon" href="<TMPL_VAR BASE_URL>s/favicon.ico" type="image/x-icon" />
+    <title>IRC 日志 - 搜索</title>
+</head>
+<body>
+    <h1>搜索 #<TMPL_VAR CHANNEL></h1>
+
+    <p><a href="<TMPL_VAR BASE_URL>">频道列表</a> | <a href="<TMPL_VAR
+    BASE_URL><TMPL_VAR CHANNEL>/">#<TMPL_VAR CHANNEL> 归档索引</a></p>
+
+    <form action="<TMPL_VAR BASE_URL><TMPL_VAR CHANNEL>/search/" method="get"
+    accept-charset="utf-8">
+        <label for="nick">昵称</label>
+        <input type="text" size="10" maxlength="30" name="nick"
+        value="<TMPL_VAR NICK>" id="nick"></input>
+        <br />
+
+        <label for="q">内容</label>
+        <input type="text" size="10" maxlength="30" name="q"
+        value="<TMPL_VAR Q>" id="text"></input>
+        <br />
+
+        <input type="submit" value="搜索"></input><br />
+    </form>
+
+    <TMPL_IF last_index_update>
+        <p>当前搜索索引包含截至 <TMPL_VAR last_index_update> 的数据。</p>
+    </TMPL_IF>
+
+    <TMPL_IF NO_RESULTS>
+        <p>未找到匹配结果。</p>
+    </TMPL_IF>
+
+    <TMPL_IF RESULTS>
+    <h1>搜索结果</h1>
+
+    <p>
+    结果页：
+    <TMPL_LOOP RESULT_PAGES>
+        <TMPL_IF is_this><strong></TMPL_IF>
+        <a href="<TMPL_VAR BASE_URL><TMPL_VAR NAME=channel>/search/?nick=<TMPL_VAR
+        NICK ESCAPE=URL>;q=<TMPL_VAR Q>;offset=<TMPL_VAR OFFSET>"><TMPL_VAR
+        PAGE></a>
+        <TMPL_IF is_this></strong></TMPL_IF>
+    </TMPL_LOOP>
+    </p>
+
+    <TMPL_LOOP RESULTS>
+        <h2><a href="<TMPL_VAR BASE_URL><TMPL_VAR CHANNEL>/<TMPL_VAR DAY>"><TMPL_VAR DAY></a> 的结果</h2>
+        <table>
+        <TMPL_LOOP LINES>
+            <TMPL_INCLUDE line.tmpl>
+        </TMPL_LOOP>
+        </table>
+    </TMPL_LOOP>
+
+    <p>
+    结果页：
+    <TMPL_LOOP RESULT_PAGES>
+        <TMPL_IF is_this><strong></TMPL_IF>
+        <a href="<TMPL_VAR BASE_URL><TMPL_VAR NAME=channel>/search/?nick=<TMPL_VAR
+        NICK ESCAPE=URL>;q=<TMPL_VAR NAME=Q>;offset=<TMPL_VAR NAME=OFFSET>"><TMPL_VAR
+        PAGE></a>
+        <TMPL_IF is_this></strong></TMPL_IF>
+    </TMPL_LOOP>
+    </p>
+    </TMPL_IF>
+
+    <TMPL_INCLUDE footer.tmpl>
+</body>
+</html>

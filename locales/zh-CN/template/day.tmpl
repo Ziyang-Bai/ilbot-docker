@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="description" content="#<TMPL_VAR CHANNEL> 频道的 IRC 日志" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" type="text/css" href="<TMPL_VAR BASE_URL>s/style.css" title="IRC 日志样式表" />
+    <link rel="shortcut icon" href="<TMPL_VAR BASE_URL>s/favicon.ico" type="image/x-icon" />
+    <link rel="canonical"
+        href="<TMPL_VAR BASE_URL><TMPL_VAR CHANNEL>/<TMPL_VAR DATE>" />
+    <title>#<TMPL_VAR CHANNEL> IRC 日志 - <TMPL_VAR DATE></title>
+    <TMPL_IF ADMIN>
+    <script type="text/javascript">/* <![CDATA[ */
+        function reset_checkboxes() {
+            var inputs = document.getElementsByTagName("input");
+            for (var i = 1; i < inputs.length - 1; i++){
+                inputs[i].checked = false;
+            }
+        }
+    /* ]]> */
+    </script>
+    </TMPL_IF>
+</head>
+<body>
+    <div id="notify"></div>
+    <p><a href="<TMPL_VAR LOGO_LINK>"><img style="float:right; border:none"
+        src="<TMPL_VAR LOGO_URL>"
+        alt="<TMPL_VAR LOGO_ALT>"/></a></p>
+
+    <h1>#<TMPL_VAR CHANNEL> IRC 日志 - <TMPL_VAR DATE></h1>
+
+    <TMPL_VAR NAME=CHANNEL_LINKS ESCAPE=NONE>
+    <TMPL_INCLUDE NAME='linkblock.tmpl'>
+
+    <p>所有时间均按 <TMPL_IF UTC><abbr title="协调世界时">UTC</abbr><TMPL_ELSE><TMPL_VAR TIMEZONE></TMPL_IF> 显示。</p>
+    <TMPL_UNLESS NAME=IS_SUMMARY>
+    <div>
+        <span style="display: none;" id="filter_toggle"></span>
+        <span id="summary_container" />
+    </div>
+    </TMPL_UNLESS>
+
+    <TMPL_IF ADMIN>
+    <form method="post" action="<TMPL_VAR BASE_URL>spam.pl?date=<TMPL_VAR DATE>;channel=<TMPL_VAR CHANNEL>">
+        <p><input type="submit" value="标记为垃圾信息" /></p>
+        <p><a href="javascript:reset_checkboxes()">清除所有选择</a></p>
+        <div style="clear:both"></div>
+    <TMPL_ELSE>
+    <form action="#" id="summary_form">
+    </TMPL_IF>
+
+    <div id="top" />
+    <table id="log" style="clear:both">
+        <tr class="head">
+        <TMPL_IF ADMIN>
+            <th>范围</th>
+            <th>单条</th>
+        </TMPL_IF>
+            <th>时间</th>
+            <th>昵称</th>
+            <th>消息</th>
+        </tr>
+        <TMPL_LOOP MESSAGES>
+<TMPL_INCLUDE NAME='line.tmpl'>
+        </TMPL_LOOP>
+    </table>
+
+    <TMPL_IF ADMIN>
+        <p><input type="submit" value="标记为垃圾信息" /></p>
+        <div style="clear:both"></div>
+    </TMPL_IF>
+    </form>
+
+    <div id="bottom" />
+
+    <TMPL_INCLUDE NAME='linkblock.tmpl'>
+    <TMPL_VAR NAME=CHANNEL_LINKS ESCAPE=NONE>
+
+    <TMPL_INCLUDE NAME="footer.tmpl">
+
+    <script type="text/javascript" src="<TMPL_VAR BASE_URL>s/jquery.min.js"></script>
+    <script type="text/javascript">
+    IlbotConfig = {
+        base_url:  '<TMPL_VAR BASE_URL ESCAPE=JS>',
+        channel:   '<TMPL_VAR CHANNEL ESCAPE=JS>',
+        day:       '<TMPL_VAR DATE ESCAPE=JS>',
+        still_today:  <TMPL_VAR IS_TODAY ESCAPE=js>
+    };
+    </script>
+    <script type="text/javascript" src="<TMPL_VAR BASE_URL>s/dynamic.js"></script>
+    <script type="text/javascript" src="<TMPL_VAR BASE_URL>s/zh-CN.js"></script>
+</body>
+</html>
+<!-- <TMPL_IF DEBUG> <TMPL_VAR DEBUG> </TMPL_IF> -->

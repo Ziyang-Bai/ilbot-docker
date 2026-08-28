@@ -1,0 +1,28 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="description" content="#<TMPL_VAR CHANNEL> 的 IRC 日志归档" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" type="text/css" href="<TMPL_VAR BASE_URL>s/style.css" title="IRC 日志默认样式表" />
+    <link rel="shortcut icon" href="<TMPL_VAR BASE_URL>s/favicon.ico" type="image/x-icon" />
+    <title>#<TMPL_VAR CHANNEL> IRC 日志 - 归档索引</title>
+</head>
+<body>
+    <h1>#<TMPL_VAR CHANNEL> IRC 日志 - 归档索引</h1>
+
+    <TMPL_VAR NAME=CHANNEL_LINKS DEFAULT="">
+    <TMPL_INCLUDE linkblock.tmpl>
+
+    <h2 id="<TMPL_VAR CHANNEL>">#<TMPL_VAR CHANNEL></h2>
+    <p><strong><a href="<TMPL_VAR BASE_URL><TMPL_VAR CHANNEL>/today">今天</a></strong></p>
+
+    <TMPL_VAR CALENDAR escape=none>
+
+    <TMPL_INCLUDE footer.tmpl>
+    <script type="text/javascript" src="<TMPL_VAR BASE_URL>s/jquery.min.js"></script>
+    <script type="text/javascript" src="<TMPL_VAR BASE_URL>s/zh-CN.js"></script>
+</body>
+</html>

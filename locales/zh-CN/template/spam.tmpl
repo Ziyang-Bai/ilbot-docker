@@ -1,0 +1,19 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" type="text/css" href="<TMPL_VAR NAME=BASE_URL>style.css" title="IRC 日志样式表" />
+    <link rel="shortcut icon" href="<TMPL_VAR NAME=BASE_URL>moose1.ico" type="image/x-icon" />
+    <title>已将 <TMPL_VAR NAME=COUNT> 行标记为垃圾信息</title>
+</head>
+<body>
+    <h1>已将 <TMPL_VAR NAME=COUNT> 行标记为垃圾信息</h1>
+
+    <p><strong><a href="<TMPL_VAR NAME=BASE_URL>out.pl?channel=<TMPL_VAR NAME=CHANNEL>;date=<TMPL_VAR NAME=DATE>;admin=1">返回日志</a></strong></p>
+
+    <TMPL_INCLUDE NAME='linkblock.tmpl'>
+    <TMPL_INCLUDE NAME="footer.tmpl">
+</body>
+</html>

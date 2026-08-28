@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="description" content="ilbot IRC 日志归档" />
+    <link rel="stylesheet" type="text/css" href="<TMPL_VAR BASE_URL>s/style.css" title="IRC 日志默认样式表" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="shortcut icon" href="<TMPL_VAR BASE_URL>s/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/chartist.js/latest/chartist.min.css" />
+    <title>IRC 日志 - 索引</title>
+</head>
+<body>
+    <h1>IRC 日志索引</h1>
+
+    <table class="index">
+    <tr>
+        <th>频道</th><th></th><TMPL_IF HAS_IMAGES><th>活跃度</th></TMPL_IF>
+    </tr>
+
+    <TMPL_LOOP CHANNELS>
+        <tr>
+            <td class="channel"><a href="<TMPL_VAR BASE_URL><TMPL_VAR NAME=CHANNEL ESCAPE=URL>/">#<TMPL_VAR CHANNEL></a></td>
+            <td><a href="<TMPL_VAR BASE_URL><TMPL_VAR NAME=CHANNEL ESCAPE=URL>/today">今天</a></td>
+            <td class="activity"><div id="<TMPL_VAR NAME=CHART_ID ESCAPE=URL>" class="ct-chart ct-double-octave"></div></td>
+        </tr>
+    </TMPL_LOOP>
+    </table>
+
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+    <script src="//cdn.jsdelivr.net/chartist.js/latest/chartist.min.js"></script>
+
+    <script type="text/javascript">
+        $().ready(function() {
+            jQuery.ajax({
+                url: '/s/images/index/plots.json',
+                success: function(result) {
+                    var width = 200;
+                    var height = 50;
+                    var options = {
+                        offset: 0,
+                        width: width,
+                        height: height,
+                        showArea: true,
+                        showLine: false,
+                        showPoint: false,
+                        fullWidth: true,
+                        fullHeight: true,
+                        chartPadding: 0,
+                        scaleMinSpace: 0,
+                        axisX: {
+                          offset: 0,
+                          showLabel: false,
+                          showGrid: false,
+                        },
+                        axisY: {
+                          offset: 0,
+                          showLabel: false,
+                          showGrid: false,
+                        },
+                    }
+                    var channels = result['channels'];
+                    var chart_counter = 0;
+                    $('table.index').find('tr').each(function() {
+                        var $row = $(this);
+                        var channel = $row.find('.channel').text();
+                        if (!channel) {
+                            return;
+                        }
+                        if (! channel in channels) {
+                            return;
+                        }
+                        chart_counter++;
+                        var $chart_div = $row.find('.activity').find('div');
+                        var chart_id = 'chart-' + chart_counter;
+                        $chart_div.attr('id', chart_id);
+                        var plot_data = { series: [channels[channel]]};
+                        $chart_div.css('min-width', width);
+                        $chart_div.css('min-height', height);
+                        new Chartist.Line('#' + chart_id, plot_data, options).on('draw', function(d) {
+                            d.element.attr({style: 'fill: black'});
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+
+    <TMPL_INCLUDE NAME="footer.tmpl">
+</body>
+</html>

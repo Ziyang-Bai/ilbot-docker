@@ -1,0 +1,30 @@
+    <p><TMPL_IF NAME=PREV_URL>
+        <TMPL_IF NAME=IS_SUMMARY>
+        <a href="<TMPL_VAR NAME=PREV_URL>/summary" rel="prev">
+        <TMPL_ELSE>
+        <a href="<TMPL_VAR NAME=PREV_URL>" rel="prev">
+        </TMPL_IF>&larr; 前一天</a> |
+    </TMPL_IF>
+    <a href="<TMPL_VAR NAME=BASE_URL>">频道列表</a> |
+    <a href="<TMPL_VAR NAME=BASE_URL><TMPL_VAR NAME=CHANNEL>/">#<TMPL_VAR
+    CHANNEL> 归档索引</a> |
+    <a href="<TMPL_VAR NAME=BASE_URL><TMPL_VAR NAME=CHANNEL>/today">今天</a> |
+    <TMPL_IF NAME=NEXT_URL>
+        <TMPL_IF NAME=IS_SUMMARY>
+        <a href="<TMPL_VAR NAME=NEXT_URL>/summary" rel="next">
+        <TMPL_ELSE>
+        <a href="<TMPL_VAR NAME=NEXT_URL>" rel="next">
+        </TMPL_IF>后一天 &rarr;</a> |
+    </TMPL_IF>
+    <a href="<TMPL_VAR BASE_URL><TMPL_VAR name=channel>/search">搜索</a> |
+    <a href="http://www.google.com/search?q=site%3Airclog.perlgeek.de+inurl%3A<TMPL_VAR NAME=CHANNEL ESCAPE=URL>">Google 搜索</a>
+    <TMPL_IF NAME=DATE>| <a href="<TMPL_VAR
+    NAME=BASE_URL><TMPL_VAR NAME=CHANNEL>/<TMPL_VAR NAME=DATE>/text">纯文本</a> |
+    <TMPL_IF NAME=IS_SUMMARY>
+    <a href="<TMPL_VAR NAME=BASE_URL><TMPL_VAR NAME=CHANNEL>/<TMPL_VAR
+    NAME=DATE>">完整模式</a>
+    <TMPL_ELSE>
+    <a href="<TMPL_VAR NAME=BASE_URL><TMPL_VAR NAME=CHANNEL>/<TMPL_VAR NAME=DATE>/summary">摘要</a>
+    </TMPL_IF>
+    </TMPL_IF>
+    </p>
