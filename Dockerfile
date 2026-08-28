@@ -20,9 +20,9 @@ WORKDIR /usr/src/ilbot
 RUN curl -fsSL "https://github.com/moritz/ilbot/archive/${ILBOT_REVISION}.tar.gz" \
     | tar -xz --strip-components=1
 
-RUN cpanm --notest DBD::mysql@4.055
-RUN cpanm --notest --installdeps .
-RUN cpanm --notest Starman IO::Socket::SSL POE::Component::SSLify
+RUN cpanm --notest --configure-timeout 600 DBD::mysql@4.055
+RUN cpanm --notest --configure-timeout 600 --installdeps .
+RUN cpanm --notest --configure-timeout 600 Starman IO::Socket::SSL POE::Component::SSLify
 ARG ILBOT_LOCALE=en
 RUN set -eux; \
     case "$ILBOT_LOCALE" in \
